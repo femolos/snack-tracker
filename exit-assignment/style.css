@@ -1,0 +1,94 @@
+:root {
+    --color-bg: #171717;
+    --color-text: #e9e6df;
+    --color-error: #bf492f;
+
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+
+    --fs-h1: 1.8rem;
+    --fs-body: 1rem;
+    --fs-small: 0.85rem;
+
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    grid-template-areas:
+        "header header"
+        "addnew snacklist";
+    gap: var(--spacing-lg);
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md) 4rem;
+    max-width: 400px;
+}
+
+header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+}
+
+header h1 {
+    font-size: var(--fs-h1);
+}
+
+#add {
+    grid-area: addnew;
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    background: #353b49;
+    border-radius: 10px;
+    padding: var(--spacing-lg);
+}
+
+#form input {
+    background: var(--color-bg);
+    border: 1px;
+    border-radius: 6px;
+    color: var(--color-text);
+}
+
+#form button {
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    border: none;
+    border-radius: 6px;
+    font-size: var(--fs-body);
+}
+
+#error {
+    color: var(--color-error);
+}
+
+#snacklist {
+    grid-area: snacklist;
+}
+
+#list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.eaten {
+    color: var(--color-error);
+}
